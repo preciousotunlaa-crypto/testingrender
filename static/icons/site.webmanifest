@@ -1,0 +1,15 @@
+{
+  "name": "FastAPI Blog",
+  "short_name": "FastBlog",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080912",
+  "theme_color": "#5e35b1",
+  "icons": [
+    {
+      "src": "/static/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

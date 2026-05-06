@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<body>
+    <h1>Sample Form</h1>
+    <form method="post" action="/submit form/">
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name"><br>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email"><br>
+        <button type="submit">Submit</button>
+
+    </form>
+</body>
+{% endblock %}

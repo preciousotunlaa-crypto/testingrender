@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="post-detail">
+    {% if post %}
+        <article class="card mb-4 shadow-sm border-0">
+            <!-- Post Header -->
+            <div class="card-header bg-danger text-white py-3">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h2 class="card-title mb-1">{{ post.title }}</h2>
+                        <small class="text-light">
+                            <i class="bi bi-person-circle"></i>
+                            By <strong>{{ post.author }}</strong>
+                        </small>
+                    </div>
+                    <div class="col-auto text-end">
+                        <span class="badge bg-light text-danger">#{{ post.id }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Meta Information -->
+            <div class="card-body">
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="bi bi-calendar-event"></i>
+                        Posted on {{ post.date_posted }}
+                    </small>
+                </div>
+
+                <!-- Post Content -->
+                <div class="post-content mb-4">
+                    <p class="lead">{{ post.content }}</p>
+                </div>
+
+                <!-- Post Actions -->
+                <div class="post-actions">
+                    <a href="/" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Posts
+                    </a>
+                    <button class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-hand-thumbs-up me-1"></i>Like
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-chat-left-text me-1"></i>Comment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post Footer -->
+            <div class="card-footer bg-light text-muted small">
+                <i class="bi bi-bookmark"></i> Post ID: {{ post.id }} | Category: <strong>FastAPI</strong>
+            </div>
+        </article>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> Post not found.
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .post-detail {
+        margin-top: 20px;
+    }
+
+    .post-content {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .post-actions {
+        padding-top: 15px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .post-actions .btn {
+        margin-right: 10px;
+    }
+</style>
+{% endblock %}
